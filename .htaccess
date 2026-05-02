@@ -1,0 +1,25 @@
+# نظام الحضور اليومي - Apache Configuration
+RewriteEngine On
+
+# حماية المجلدات
+Options -Indexes
+
+# منع الوصول لملفات الإعدادات
+<FilesMatch "\.(env|sql|md|gitignore)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# حماية مجلد config
+<IfModule mod_rewrite.c>
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^database/ - [F,L]
+</IfModule>
+
+# إعدادات PHP
+php_value upload_max_filesize 10M
+php_value post_max_size 12M
+php_value max_execution_time 300
+
+# ترميز UTF-8
+AddDefaultCharset UTF-8
